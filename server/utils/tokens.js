@@ -1,6 +1,8 @@
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
 
+export const REFRESH_TOKEN_MS = 30 * 24 * 60 * 60 * 1000;
+
 export function createTokens(user) {
   const userId = user._id.toString();
 
@@ -13,7 +15,7 @@ export function createTokens(user) {
   const refreshToken = jwt.sign(
     { userId, jti: crypto.randomUUID() },
     process.env.JWT_REFRESH_SECRET,
-    { expiresIn: "7d" },
+    { expiresIn: "30d" },
   );
 
   return { accessToken, refreshToken };

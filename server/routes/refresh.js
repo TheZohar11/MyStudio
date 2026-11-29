@@ -2,7 +2,7 @@ import { Router } from "express";
 import jwt from "jsonwebtoken";
 import { ObjectId } from "mongodb";
 import { getUsersCollection } from "../config/db.js";
-import { createTokens, hashToken } from "../utils/tokens.js";
+import { createTokens, hashToken, REFRESH_TOKEN_MS } from "../utils/tokens.js";
 
 const router = Router();
 
@@ -19,14 +19,27 @@ router.post("/", async (req, res) => {
       return res.status(401).json({ error: "Invalid refresh token" });
     }
 
-    const user = await getUsersCollection().findOne({
+    const users = getUsersCollection();
+    const user = await users.findOne({
       _id: new ObjectId(decoded.userId),
     });
     if (!user || hashToken(refreshToken) !== user.refreshTokenHash) {
       return res.status(401).json({ error: "Invalid refresh token" });
     }
 
-    const { accessToken } = createTokens(user);
+    const { accessToken, refreshToken: newRefreshToken } = createTokens(user);
+    await users.updateOne(
+      { _id: user._id },
+      { $set: { refreshTokenHash: hashToken(newRefreshToken), updatedAt: new Date() } },
+    );
+
+    res.cookie("refreshToken", newRefreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: REFRESH_TOKEN_MS,
+    });
+
     return res.status(200).json({ accessToken });
   } catch (e) {
     if (e.name === "JsonWebTokenError" || e.name === "TokenExpiredError") {

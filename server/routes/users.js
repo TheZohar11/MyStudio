@@ -3,7 +3,7 @@ import { ObjectId } from "mongodb";
 import validator from "validator";
 import bcrypt from "bcryptjs";
 import { getUsersCollection } from "../config/db.js";
-import { createTokens, hashToken } from "../utils/tokens.js";
+import { createTokens, hashToken, REFRESH_TOKEN_MS } from "../utils/tokens.js";
 
 const router = Router();
 
@@ -64,7 +64,7 @@ router.post("/", async (req, res) => {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      maxAge: REFRESH_TOKEN_MS,
     });
 
     return res.status(201).json({
