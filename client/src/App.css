@@ -1,0 +1,32 @@
+.start {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 24px 18vh;
+}
+
+.mark {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  max-width: 8ch;
+  font-size: clamp(48px, 12vw, 76px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.lead {
+  margin: 22px 0 0;
+  max-width: 28ch;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.45;
+}
