@@ -1,11 +1,15 @@
 import express from "express";
 import cors from "cors";
+import cookieParser from "cookie-parser";
+import "dotenv/config";
 import usersRouter from "./routes/users.js";
+import { connectDB } from "./config/db.js";
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(cookieParser());
 
 app.get("/", (req, res) => {
   res.send("Server is running!");
@@ -15,6 +19,12 @@ app.use("/users", usersRouter);
 
 const PORT = 3000;
 
-app.listen(PORT, () => {
-  console.log(`Server is running at port ${PORT}`);
-});
+try {
+  await connectDB();
+  app.listen(PORT, () => {
+    console.log(`Server is running at port ${PORT}`);
+  });
+} catch (e) {
+  console.error("Failed to start server:", e);
+  process.exit(1);
+}
