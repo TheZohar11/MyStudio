@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import "dotenv/config";
 import usersRouter from "./routes/users.js";
+import refreshRouter from "./routes/refresh.js";
 import { connectDB } from "./config/db.js";
 
 const app = express();
@@ -15,6 +16,7 @@ app.get("/", (req, res) => {
   res.send("Server is running!");
 });
 
+app.use("/users/refresh", refreshRouter);
 app.use("/users", usersRouter);
 
 const PORT = 3000;
