@@ -6,6 +6,7 @@ import usersRouter from "./routes/users.js";
 import refreshRouter from "./routes/refresh.js";
 import { connectDB } from "./config/db.js";
 import loginRouter from "./routes/login.js";
+import logoutRouter from "./routes/logout.js";
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get("/", (req, res) => {
 
 app.use("/users/refresh", refreshRouter);
 app.use("/users/login", loginRouter);
+app.use("/users/logout", logoutRouter);
 app.use("/users", usersRouter);
 
 const PORT = 3000;
