@@ -1,12 +1,14 @@
+import { Route, Routes } from "react-router-dom";
 import "./App.css";
+import Landing from "./screens/Landing/Landing";
 
 function App() {
   return (
-    <main className="start">
-      <p className="mark">MyStudio</p>
-      <h1>Let's get started</h1>
-      <p className="lead">A quiet place to build the studio booking site.</p>
-    </main>
+    <>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+      </Routes>
+    </>
   );
 }
 
