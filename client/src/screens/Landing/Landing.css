@@ -1,0 +1,36 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: "#f6f1ea";
+}
+
+.landing {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 16px;
+  background: #f6f1ea;
+}
+.header {
+  text-align: center;
+}
+.lotus {
+  width: 56px;
+  height: 56px;
+}
+.card {
+  height: 80%;
+  width: 80%;
+  max-width: 420px;
+  background-color: rgb(253, 253, 250);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+  border-radius: 28px;
+  padding: 22px 20px;
+}
