@@ -17,7 +17,7 @@ export default function Landing() {
         <TextLarge text="Yael's Yoga Studio" />
       </header>
       <div className="card">
-        <Text text="email" />
+        <Text text="Email" />
         <Input
           text={email}
           placeholder="youremail@gmail.com"

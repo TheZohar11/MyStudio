@@ -1,0 +1,14 @@
+@import "./../../styles/variables.css";
+
+.text {
+  width: 100%;
+}
+.text p {
+  height: auto;
+  margin: 16px 0 8px;
+  color: var(--sage-dark-green-color);
+  font:
+    600 14px/1.2 Inter,
+    system-ui,
+    sans-serif;
+}

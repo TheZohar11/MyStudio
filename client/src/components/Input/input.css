@@ -1,0 +1,18 @@
+@import "./../../styles/variables.css";
+
+input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--placeholder-off-white);
+  border-radius: 14px;
+  background-color: var(--off-white-input);
+  color: var(--sage-dark-green-color);
+  font:
+    16px/1.2 Inter,
+    system-ui,
+    sans-serif;
+}
+input::placeholder {
+  color: var(--small-text-green);
+}

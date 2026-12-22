@@ -1,3 +1,5 @@
+import "./input.css";
+
 export default function Input({ text, placeholder, onChange, type }) {
   return (
     <input
