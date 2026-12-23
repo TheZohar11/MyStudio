@@ -12,3 +12,12 @@
     system-ui,
     sans-serif;
 }
+.text.tagline p {
+  margin: 6px 0 0;
+  color: var(--small-text-green);
+  font:
+    400 15px/1.2 Inter,
+    system-ui,
+    sans-serif;
+  text-align: center;
+}
