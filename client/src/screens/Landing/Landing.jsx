@@ -16,7 +16,8 @@ export default function Landing() {
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
 
-  async function handleLogin() {
+  async function handleLogin(event) {
+    event.preventDefault();
     setMessage("");
     try {
       const result = await login(email, Password);
@@ -37,7 +38,7 @@ export default function Landing() {
         <TextLarge text="Yael's Yoga Studio" />
         <Text text="Find your flow. Book your mat." variant="tagline" />
       </header>
-      <div className="card">
+      <form className="card" onSubmit={handleLogin}>
         <Tab tab={tab} onChange={setTab} />
         <Text text="Email" />
         <Input
@@ -53,9 +54,9 @@ export default function Landing() {
           type="password"
           isPassword={true}
         />
-        <Button text="Log In" onClick={handleLogin} />
+        <Button text="Log In" />
         {message ? <Text text={message} /> : null}
-      </div>
+      </form>
     </main>
   );
 }

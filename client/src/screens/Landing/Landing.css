@@ -27,6 +27,7 @@
 .card {
   width: 100%;
   max-width: 420px;
+  margin: 0;
   background-color: var(--white-color);
   display: flex;
   flex-direction: column;
