@@ -1,0 +1,14 @@
+@import "./../../styles/variables.css";
+
+.main-div {
+  background-color: var(--cream-color);
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 20px;
+  flex-direction: column;
+}
+
+.main-div p {
+  margin: 0;
+}
