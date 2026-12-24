@@ -36,6 +36,13 @@ export function login(email, password) {
   });
 }
 
+export function register(email, password, phone, firstName, lastName) {
+  return request("/users", {
+    method: "POST",
+    body: JSON.stringify({ email, password, phone, firstName, lastName }),
+  });
+}
+
 export function logout() {
   return request("/users/logout", { method: "POST" });
 }

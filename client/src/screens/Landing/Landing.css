@@ -36,3 +36,13 @@
   padding: 28px 24px 20px;
   box-shadow: 0 10px 30px rgba(28, 25, 21, 0.06);
 }
+.register-feilds {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+.firstName,
+.lastName {
+  flex: 1;
+  min-width: 0;
+}
