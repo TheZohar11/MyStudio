@@ -1,9 +1,9 @@
 import "./Text.css";
 
-export default function Text({ text, variant }) {
+export default function Text({ text, variant, size }) {
   return (
     <div className={variant ? `text ${variant}` : "text"}>
-      <p>{text}</p>
+      <p style={{ fontSize: size }}>{text}</p>
     </div>
   );
 }

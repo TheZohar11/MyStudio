@@ -4,6 +4,7 @@ import TextLarge from "../../components/TextLarge/TextLarge";
 import Text from "../../components/Text/Text";
 import Input from "../../components/Input/Input";
 import Button from "../../components/Button/Button";
+import Img from "../../components/Img/Img";
 import lotus from "../../components/SVG/lotus-2-svgrepo-com.svg";
 import Tab from "../../components/Tab/Tab";
 import { login, register } from "../../api";
@@ -57,7 +58,7 @@ export default function Landing() {
   return (
     <main className="landing">
       <header className="header">
-        <img className="lotus" src={lotus} alt="" />
+        <Img className="lotus" src={lotus} alt="" />
         <TextLarge text="Yael's Yoga Studio" />
         <Text text="Find your flow. Book your mat." variant="tagline" />
       </header>

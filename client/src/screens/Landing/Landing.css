@@ -1,13 +1,5 @@
 @import "./../../styles/variables.css";
 
-.main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: "#f6f1ea";
-}
-
 .landing {
   min-height: 100svh;
   display: flex;
@@ -20,7 +12,7 @@
 .header {
   text-align: center;
 }
-.lotus {
+.header .lotus {
   width: 56px;
   height: 56px;
 }

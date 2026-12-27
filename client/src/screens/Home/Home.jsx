@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import Text from "../../components/Text/Text";
 import TextLarge from "../../components/TextLarge/TextLarge";
+import lotus from "../../components/SVG/lotus-2-svgrepo-com.svg";
+import Img from "../../components/Img/Img";
 import { me } from "../../api";
 import "./Home.css";
+import Button from "../../components/Button/Button";
 
 export default function Home() {
   const [user, setUser] = useState(null);
@@ -34,10 +37,21 @@ export default function Home() {
 
   return (
     <div className="main-div">
-      <Text text="YAELS YOGA STUDIO" />
+      <Text text="YAEL'S YOGA STUDIO" />
       <TextLarge
         text={user ? `Good morning, ${user.firstName}` : "Good morning"}
       />
+      <Text text="Ready for your practice today?" variant="tagline" />
+      <div className="card-no-classes">
+        <Img src={lotus} className="lotus" />
+        <TextLarge text="No upcoming classes yet" size={20} />
+        <Text
+          text="Your mat is waiting. Browse the schedule and book your first class."
+          variant="tagline"
+          size={14}
+        />
+        <Button text="Book Your First Class" />
+      </div>
       {error ? <Text text={error} /> : null}
     </div>
   );
