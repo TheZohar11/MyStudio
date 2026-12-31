@@ -1,13 +1,17 @@
 import { Router } from "express";
 import { getClassesCollection } from "../config/db.js";
+import { requireAuth } from "../middleware/requireAuth.js";
 
 const router = Router();
 
-router.get("/", async (req, res) => {
+router.get("/", requireAuth, async (req, res) => {
   let classesCollection = getClassesCollection();
   try {
     const classes = await classesCollection
-      .find({})
+      .find({
+        active: true,
+        endsAt: { $gt: new Date() },
+      })
       .sort({ startsAt: 1 })
       .toArray();
     res.json(classes);
