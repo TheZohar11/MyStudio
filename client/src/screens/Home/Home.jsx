@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Text from "../../components/Text/Text";
 import TextLarge from "../../components/TextLarge/TextLarge";
 import lotus from "../../components/SVG/lotus-2-svgrepo-com.svg";
@@ -8,6 +9,7 @@ import "./Home.css";
 import Button from "../../components/Button/Button";
 
 export default function Home() {
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
 
@@ -50,7 +52,11 @@ export default function Home() {
           variant="tagline"
           size={14}
         />
-        <Button text="Book Your First Class" />
+        <Button
+          text="Book Your Next Class"
+          type="button"
+          onClick={() => navigate("/schedule")}
+        />
       </div>
       {error ? <Text text={error} /> : null}
     </div>

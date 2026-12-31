@@ -8,6 +8,7 @@ import { connectDB } from "./config/db.js";
 import loginRouter from "./routes/login.js";
 import logoutRouter from "./routes/logout.js";
 import getUserInfo from "./routes/getUserInfo.js";
+import getClasses from "./routes/schedule.js";
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use("/users/login", loginRouter);
 app.use("/users/logout", logoutRouter);
 app.use("/users/me", getUserInfo);
 app.use("/users", usersRouter);
+app.use("/schedule", getClasses);
 
 const PORT = 3000;
 
