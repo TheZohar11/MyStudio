@@ -50,3 +50,7 @@ export function logout() {
 export function me() {
   return request("/users/me");
 }
+
+export function getSchedule() {
+  return request("/schedule");
+}
